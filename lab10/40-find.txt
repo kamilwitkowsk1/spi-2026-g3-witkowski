@@ -1,0 +1,194 @@
+# find . -name file22.txt
+	znajduje wszystkie pliki o nazwie file22.txt w obecnym katalogu.
+
+# find ./test -name file22.txt
+	znajduje plik file22.txt w katalogu ./test.
+
+# find ./test -name file*
+	znajduje wszystkie pliki i katalogi zaczynające się na file w katalogu ./test.
+
+# find . -name *.txt
+	znajduje wszystkie pliki z rozszerzeniem .txt w obecnym katalogu.
+
+# find ./ -name "qa*"
+	znajduje wszystkie pliki i katalogi zaczynające się na qa w obecnym katalogu.
+
+# find ./ -type f -name "qa*"
+	znajduje wszystkie pliki zaczynające się na qa w obecnym katalogu.
+
+# find ./ -type d -name "qa*"
+	znajduje wszystkie katalogi zaczynające się na qa w obecnym katalogu.
+
+# find ./ -iname "qa*"
+	znajduje wszystkie pliki i katalogi zaczynające się na qa, które zawierają małe oraz duże znaki.
+
+# find ./test ./numeric -name file22.txt -type f
+	znajduje plik file22.txt w katalogach ./test i ./numeric.
+
+# find . -type f ( -name "*.txt" -o -name "*.pdf" -o -name "*.doc" )
+	znajduje pliki z rozszerzeniami .txt, .pdf i .doc w obecnym katalogu.
+
+# find / -type f -exec grep -l -i "hyperconvergence" {} ;
+	znajduje wszystkie pliki z tekstem hyperconvergence w katalogu /.
+
+# find ./numeric -type f -exec grep -l -i "hyperconvergence" {} ;
+	znajduje wszystkie pliki z tekstem hyperconvergence w katalogu ./numeric.
+
+# find / -size 30M
+	znajduje wszystkie pliki o rozmiarze 30MB.
+
+# find -size +2M
+	znajduje wszystkie pliki większe niż 2MB.
+
+# find . -type f -size -10M
+	znajduje wszystkie pliki mniejsze niż 10MB w obecnym katalogu.
+
+# find / -size +100M -size -200M
+	znajduje wszystkie pliki o rozmiarze większym niż 100MB i mniejszym niż 200MB.
+
+# find / -type d -size +20k
+	znajduje wszystkie katalogi większe niż 20KB.
+
+# find ./ -type f -size 0
+	znajduje puste pliki w obecnym katalogu.
+
+# find ./ -type f -empty
+	to samo co przykład u góry.
+
+# find ./ -type d -empty
+	znajduje puste katalogi w obecnym katalogu.
+
+# find /path/ -type f -name '*.txt' -mtime +8
+	znajduje pliki .txt starsze niż 8 dni.
+
+# find . -mtime -17 -type f
+	znajduje pliki zmodyfikowane w ostatnich 17 godzinach.
+
+# find . -mtime -10 -type d
+	znajduje katalogi zmodyfikowane w ostatnich 10 dniach.
+
+# find /home -atime +10
+	znajduje pliki, do których nie uzyskano dostępu przez ostatnie 10 dni w katalogu /home.
+
+# find /home -atime 10
+	znajduje pliki, do których uzyskano dostęp 10 dni temu w katalogu /home.
+
+# find /home -atime -10
+	znajduje pliki, do których uzyskano dostęp w ostatnich 10 dniach w katalogu /home.
+
+# find /home -mtime -10
+	znajduje pliki zmodyfikowane w ostatnich 10 dniach w katalogu /home.
+
+# find /home -type f -mtime +6 -mtime -15
+	znajduje pliki zmodyfikowane więcej niż 6 dni temu i mniej niż 15 dni temu w katalogu /home.
+
+# find . -amin -10 -type f
+	znajduje pliki, do których uzyskano dostęp w ostatnich 10 minutach.
+
+# find . -amin -10 -type d
+	znajduje katalogi, do których uzyskano dostęp w ostatnich 10 minutach.
+
+# find -perm 777
+	znajduje wszystkie pliki z pozwoleniem 777.
+
+# find -perm -766
+	znajduje wszystkie pliki z pozwoleniem co najmniej 766.
+
+# find -perm /222
+	znajduje wszystkie pliki z pozwoleniem zapisu dla właściciela, grupy lub innych.
+
+# find -perm -220
+	znajduje wszystkie pliki z pozwoleniem zapisu dla właściciela i grupy.
+
+# find /home -user jack
+	znajduje wszystkie pliki, które należą do użytkownika jack w katalogu /home.
+
+# find /home -user jack -iname "*.txt"
+	znajduje wszystkie pliki .txt, które należą do użytkownika jack w katalogu /home.
+
+# find -name "*.conf" | ls -l
+	wypisuje listę plików i katalogów razem z ich pozwoleniami.
+
+# find ver -name "*.php" -type f -exec chmod 755 {} ;
+	znajduje pliki .php w katalogu ver i zmienia ich pozwolenia na 755.
+
+# find . -type f -perm 644 -exec chmod 655 {} ;
+	znajduje pliki z pozwoleniem 644 i zmienia ich pozwolenia na 655.
+
+# find . -type d -perm 644
+	znajduje katalogi z pozwoleniem 644.
+
+# find . -type d -perm 644 -exec chmod 755 {} ;
+	znajduje katalogi z pozwoleniem 644 i zmienia ich pozwolenia na 755.
+
+# find . -type d -perm 755
+	znajduje katalogi z pozwoleniem 755.
+
+# find -iname file22.txt -exec cp {} ~/tmp/images ;
+	znajduje plik file22.txt i kopiuje go do ~/tmp/images.
+
+# find -iname '*.jpg' -exec cp {} ~/tmp/images ;
+	znajduje pliki .jpg i kopiuje je do ~/tmp/images.
+
+# find ~/tmp/dir1/ ~/tmp/dir2/ $HOME/3/ -maxdepth 0 -exec cp ~/numeric/hci {} ;
+	kopiuje plik hci do podanych katalogów.
+
+# find ~/folder/ -type f -name universal.php -exec mv {} ~/numeric/ ;
+	przenosi plik universal.php do ~/numeric/.
+
+# find ~/numeric/ -type f -name '*.php' -exec mv {} ~/folder/ ;
+	przenosi pliki .php do ~/folder/.
+
+# find -type f -name uni*.* -exec mv {} ~/unifiles/ ;
+	przenosi pliki zaczynające się na uni z dowolnym rozszerzeniem do ~/unifiles/.
+
+# find /path/ -type f -name '*.pdf' -mtime +20 -exec mv {} /backup1/ ;
+	przenosi pliki .pdf starsze niż 20 dni do /backup1/.
+
+# find . -type f -name "file to delete" -exec rm -f {} ;
+	znajduje podany plik i go usuwa.
+
+# find . -type d -name "dir-to-delete" -exec rm -rf {} ;
+	znajduje podany katalog i go usuwa.
+
+# find . -type f -name "til*" -exec rm {} ;
+	znajduje pliki zaczynające się na til i je usuwa.
+
+# find . -type d -name "til*" -exec rm {} ;
+	znajduje katalogi zaczynające się na til i je usuwa.
+
+# find . -name "til*" -exec rm -rf {} ;
+	usuwa pliki i katalogi zaczynające się na til.
+
+# find . -type f -name "*.txt" -exec rm -f {} ;
+	usuwa pliki .txt w obecnym katalogu.
+
+# find . -type f -name "*.txt" -exec rm -i {} ;
+	usuwa pliki .txt i pyta o zgodę.
+
+# find . -type f -name '*.bak' -mtime +20 -exec rm {} ;
+	usuwa pliki .bak starsze niż 20 dni.
+
+# find . -type d -name dir22 -exec rm -rf {} ;
+	usuwa katalog dir22.
+
+# find . -type d -iname Dir22 -exec rm -rf {} ;
+	usuwa katalog Dir22 bez różnicy na małe i duże litery.
+
+# find . -type d -iname Dir22 -exec rm -rf -i {} ;
+	usuwa katalog Dir22 i pyta o zgodę.
+
+# find ./ -type f -size 0 -exec rm -f {} ;
+	usuwa puste pliki.
+
+# find ./ -type f -size 0 | xargs rm -f
+	usuwa puste pliki.
+
+# find ./ -type f -size 0 -delete
+	to samo co przykład wcześniej.
+
+# find ./ -type d -empty -exec rmdir {} ;
+	usuwa puste katalogi.
+
+# find ./ -type d -empty -delete
+	to samo co przykład wcześniej.
