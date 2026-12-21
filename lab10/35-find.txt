@@ -1,0 +1,130 @@
+# find . -name tecmint.txt
+	znajduje wszystkie pliki o nazwie tecmint.txt w obecnym katalogu w
+którym pracujemy.
+
+# find /home -name tecmint.txt
+	znajduje wszystkie pliki o nazwie tecmint.txt w katalogu /home.
+
+# find /home -iname tecmint.txt
+	znajduje wszystkie pliki o nazwie tecmint.txt, które zawierają małe
+oraz duże znaki w katalogu /home.
+
+# find / -type d -name Tecmint
+	znajduje wszystkie katalogi o nazwie Tecmint w katalogu /.
+
+# find . - type f -name tecmint.php
+	znajduje wszystkie pliki z rozszerzeniem php o nazwie tecmint.php w
+obecnym katalogu w którym pracujemy.
+
+# find . - type f -name "*.php"
+	znajduje wszystkie pliki z rozszerzeniem .php w katalogu.
+
+# find . -type f -perm 0777 -print
+	znajduje wszystkie pliki z pozwoleniem typu 777.
+
+# find / -type f ! -perm 777
+	znajduje wszystkie pliki bez pozwoleń typu 777.
+
+# find / -perm 2644
+	znajduje wszystkie pliki typu SGID bit, których typ pozwoleń to 644.
+
+# find / -perm 1551
+	znajduje wszystkie pliki typu Sticky Bit, których typ pozwoleń to 551.
+
+# find / -perm /u=s
+	znajduje wszystkie pliki SUID.
+
+# find / -perm /g=s
+	znajduje wszystkie pliki SGID.
+
+# find / -perm /u=r
+	znajduje wszystkie pliki, które są tylko do odczytu.
+
+# find / -perm /a=x
+	znajduje wszystkie pliki, które można wykonać/uruchomić.
+
+# find / -type f -perm 0777 -print -exec chmod 644 {} \;
+	znajduje wszystkie pliki z typem pozwoleń 777 i używa komendy chmod do
+zmiany ich pozwoleń na typ 644.
+
+# find / -type d -perm 777 -print -exec chmod 755 {} \;
+	znajduje wszystkie katalogi z typem pozwoleń 777 i używa komendy chmod
+do zmiany ich pozwoleń na typ 755.
+
+# find . -type f -name "tecmint.txt" -exec rm -f {} \;
+	znajduje pojedyczny plik o nazwie "tecmint.txt" i go usuwa.
+
+# find . -type f -name "*.txt" -exec rm -f {} \;
+
+OR
+
+# find . -type f -name "*.mp3" -exec rm -f {} \;
+	usuwa pliki z rozszerzeniami ".mp3" oraz ".txt".
+
+# find /tmp -type f -empty
+	usuwa puste pliki pod wybraną ścieżką dostępu.
+
+# find /tmp -type d -empty
+	to samo co przykład wcześniej, tylko, że usuwa foldery a nie pliki.
+
+# find /tmp -type f -name ".*"
+	znajduje wszystkie ukryte pliki.
+
+# find / -user root -name tecmint.txt
+	znajduje wszystkie pliki, lub pojedyczny plik o nazwie "tecmint.txt" w
+katalogu głównym, których właścicielem jest root.
+
+# find /home -user tecmint
+	znajduje wszystkie pliki, które należą do użytkownika tecmint w
+katalogu /home.
+
+# find /home -group developer
+	znajduje wszystkie pliki, które należą do grupy developer w katalogu
+/home.
+
+# find /home -user tecmint -iname "*.txt"
+	znajduje wszystkie pliki z rozszerzeniem ".txt." użytkownika tecmint w
+katalogu /home.
+
+# find / -mtime 50
+	znajduje wszystkie pliki zmodyfikowane 50 dni temu.
+
+# find / -atime 50
+	znajduje wszystkie pliki do których uzyskano dostęp 50 dni temu.
+
+# find / -mtime +50 -mtime -100
+	znajduje wszystkie pliki, które zostały zmodyfikowane więcej niż 50
+dni temu i mniej niż 100 dni temu.
+
+# find / -cmin -60
+	znajduje wszystkie pliki, które zostały zmienione przez ostatnią
+godzinę.
+
+# find / -cmin -60
+	znajduje wszystkie pliki, które zostały zmodyfikowane przez ostatnią
+godzinę.
+
+# find / -amin -60
+	znajduje wszystkie pliki do których uzyskano dostęp przrz ostatnią
+godzinę.
+
+# find / -size 50M
+	znajduje wszystkie pliki o rozmiarze 50MB.
+
+# find / -size +50M -size -100M
+	znajduje wszystkie pliki o rozmiarze większym niz 50MB i mniejszym niż
+100MB.
+
+# find / -type f -size +100M -exec rm -f {} \;
+	znajduje wszystkie pliki o rozmiarze większym niż 100MB i je usuwa.
+
+# find / -type f -name *.mp3 -size +10M -exec rm {} \;
+	znajduje wszystkie pliki z rozszerzeniem ".mp3" i rozmiarem większym
+niż 10MB i je usuwa.
+
+
+
+
+
+
+
